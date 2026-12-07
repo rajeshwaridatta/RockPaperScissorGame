@@ -34,6 +34,7 @@ public class UIManager :  MonoBehaviour
         GameManager.OnGameOver -= ShowResult;
         PlayerController.OnPlayerPlayedTurn -= UpdateUI;
         AIController.OnBotPlayedTurn -= UpdateBotUI;
+        Timer.OnTimerUpdated -= UpdateTimer;
         Timer.OnTimerOver -= BlockInput;
     }
 

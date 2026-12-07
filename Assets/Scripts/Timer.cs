@@ -8,7 +8,6 @@ public class Timer : MonoBehaviour
 {
     private bool timerActive;
     private float currentTime;
-    private bool playerPlayed;
     [SerializeField] private float timeInSeconds;
 
     public static event Action OnTimerOver;
@@ -35,22 +34,17 @@ public class Timer : MonoBehaviour
             if (currentTime <= 0)
             {
                 timerActive = false;
-                if(!playerPlayed)
-                {
-                    OnTimerOver.Invoke();
-                }
+                OnTimerOver?.Invoke();
             }
             else
             {
                 float progress = currentTime / timeInSeconds;
-                OnTimerUpdated.Invoke(progress);
+                OnTimerUpdated?.Invoke(progress);
             }
         }
     }
     private void UpdateTimer(PlayItem item)
     {
-        playerPlayed = true;
-       
-
+        timerActive = false;
     }
 }
