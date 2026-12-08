@@ -1633,7 +1633,13 @@ MonoBehaviour:
   playerSelection: {fileID: 319344437}
   botSelection: {fileID: 442208976}
   timerFg: {fileID: 1792610473}
-  inputOptions: []
+  inputOptions:
+  - {fileID: 1794490472}
+  - {fileID: 210778470}
+  - {fileID: 1045543068}
+  - {fileID: 968450647}
+  - {fileID: 465357454}
+  playerController: {fileID: 555948852}
 --- !u!4 &956145941
 Transform:
   m_ObjectHideFlags: 0

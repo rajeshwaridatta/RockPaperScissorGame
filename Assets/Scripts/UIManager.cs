@@ -15,6 +15,7 @@ public class UIManager :  MonoBehaviour
     [SerializeField] private Image botSelection;
     [SerializeField] private Slider timerFg;
     [SerializeField] private List<Button> inputOptions;
+    [SerializeField] private PlayerController playerController;
     private Result gameResult;
 
     public static event Action<Result> OnHideResultScreen;
@@ -26,7 +27,11 @@ public class UIManager :  MonoBehaviour
         PlayerController.OnPlayerPlayedTurn += UpdateUI;
         AIController.OnBotPlayedTurn += UpdateBotUI;
         Timer.OnTimerUpdated += UpdateTimer;
-        Timer.OnTimerOver += BlockInput;
+        PlayerController.OnInputLockChanged += BlockInput;
+
+        // Apply the current state: no change event fires at round start or for changes missed while disabled.
+        if (playerController != null) BlockInput(playerController.IsInputLocked);
+        else Debug.LogWarning("UIManager: PlayerController is not assigned.", this);
     }
 
     private void OnDisable()
@@ -35,7 +40,7 @@ public class UIManager :  MonoBehaviour
         PlayerController.OnPlayerPlayedTurn -= UpdateUI;
         AIController.OnBotPlayedTurn -= UpdateBotUI;
         Timer.OnTimerUpdated -= UpdateTimer;
-        Timer.OnTimerOver -= BlockInput;
+        PlayerController.OnInputLockChanged -= BlockInput;
     }
 
     private void UpdateBotUI(PlayItem playerItem, PlayItem botItem)
@@ -81,10 +86,13 @@ public class UIManager :  MonoBehaviour
     {
         timerFg.value = diff;
     }
-    private void BlockInput()
+    private void BlockInput(bool isBlocked)
     {
-        inputOptions.ForEach(button => button.interactable = false);
-        Debug.Log("Buttons inactive");
+        foreach (Button button in inputOptions)
+        {
+            if (button != null) button.interactable = !isBlocked;
+        }
+        if (isBlocked) Debug.Log("Buttons inactive");
     }
 
 

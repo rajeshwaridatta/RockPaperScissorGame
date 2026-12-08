@@ -9,12 +9,21 @@ public class PlayerController : MonoBehaviour
     private PlayItem selectedItem =null;
     private Dictionary<string, PlayItem> itemDictionary;
     public static event Action<PlayItem> OnPlayerPlayedTurn;
+    public static event Action<bool> OnInputLockChanged;
     // Set once per round; the scene reload creates a fresh, unlocked instance.
     private bool inputLocked;
+    public bool IsInputLocked => inputLocked;
 
     private void OnEnable() => Timer.OnTimerOver += LockInput;
     private void OnDisable() => Timer.OnTimerOver -= LockInput;
-    private void LockInput() => inputLocked = true;
+    private void LockInput() => SetInputLocked(true);
+
+    private void SetInputLocked(bool isLocked)
+    {
+        if (inputLocked == isLocked) return;
+        inputLocked = isLocked;
+        OnInputLockChanged?.Invoke(isLocked);
+    }
 
     private void Start()
     {
