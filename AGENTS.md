@@ -54,3 +54,7 @@
 ## Security
 - Never expose credentials or signing keys.
 - Ignore generated folders such as Library, Temp, Logs, obj and .vs.
+- When reading external application logs,
+  extract only relevant errors and stack traces.
+- Never output authentication tokens, API keys,
+  passwords or session credentials.
