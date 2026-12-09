@@ -1,0 +1,17 @@
+{
+  "name": "com.rajeshwari.scoring",
+  "version": "0.1.0",
+  "displayName": "Scoring",
+  "description": "Generic named integer scores with change events and replaceable persistence. Pure C# core, with a Unity PlayerPrefs adapter.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/rajeshwaridatta/RockPaperScissorGame",
+  "keywords": [
+    "score",
+    "scoring",
+    "persistence",
+    "playerprefs"
+  ],
+  "author": {
+    "name": "Rajeshwari Datta"
+  }
+}
